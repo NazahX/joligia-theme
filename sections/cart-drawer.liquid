@@ -1,70 +1,108 @@
-<div class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}" aria-hidden="true" inert>
-  <div class="drawer-backdrop" data-drawer-close></div>
-  <aside class="cart-drawer__panel" aria-label="{{ 'cart.general.title' | t }}">
-    <div data-cart-drawer-root aria-live="polite">
-      <div class="drawer-header">
-        <h2 class="drawer-title">{{ 'cart.general.title' | t }}</h2>
-        <button class="drawer-close" type="button" aria-label="{{ 'accessibility.close_cart' | t }}" data-drawer-close>
+<div class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" aria-hidden="true" inert>
+  <button class="drawer-backdrop" type="button" aria-label="Close bag" tabindex="-1" data-drawer-close></button>
+  <aside class="cart-drawer__panel" data-cart-drawer-panel tabindex="-1">
+    <div class="cart-drawer__root" data-cart-drawer-root>
+      <header class="cart-drawer__header">
+        <div>
+          <p class="cart-drawer__eyebrow">Your selection</p>
+          <h2 class="cart-drawer__title" id="CartDrawerTitle">Your bag</h2>
+          <p class="cart-drawer__count">
+            {{ cart.item_count }} {% if cart.item_count == 1 %}piece{% else %}pieces{% endif %}
+          </p>
+        </div>
+        <button class="drawer-close" type="button" aria-label="Close bag" data-drawer-close>
           {% render 'icon', icon: 'close' %}
         </button>
-      </div>
+      </header>
 
       {% if cart.item_count == 0 %}
-        <div class="panel cart-drawer__empty" style="margin-top: 1rem;">
-          <p>{{ 'cart.general.empty' | t }}</p>
-          <a class="button button--primary" href="{{ routes.all_products_collection_url }}" style="margin-top: 1rem;">
-            {{ 'cart.general.continue_shopping' | t }}
+        <div class="cart-drawer__empty">
+          <span class="cart-drawer__empty-icon">{% render 'icon', icon: 'bag' %}</span>
+          <div>
+            <h3>Your bag is waiting</h3>
+            <p>Discover a piece that makes the whole look feel considered.</p>
+          </div>
+          <a class="button button--primary" href="{{ routes.all_products_collection_url }}">
+            Shop the collection
           </a>
         </div>
       {% else %}
         <div class="cart-drawer__body">
-          <div class="cart-items cart-items--drawer">
+          <div class="cart-drawer__items">
             {% for item in cart.items %}
-              <article class="cart-item cart-item--drawer">
-                <a class="cart-item__image" href="{{ item.url }}">
+              <article class="drawer-item" data-cart-line>
+                <a class="drawer-item__image" href="{{ item.url }}" aria-label="View {{ item.product.title | escape }}">
                   {% if item.image %}
-                    {{ item.image | image_url: width: 320 | image_tag: alt: item.product.title }}
+                    {{ item.image | image_url: width: 300 | image_tag: alt: item.product.title, loading: 'lazy', widths: '96, 144, 220, 300', sizes: '(max-width: 749px) 84px, 104px' }}
                   {% else %}
                     {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
                   {% endif %}
                 </a>
-                <div class="cart-item__details">
-                  <div class="cart-item__top">
+
+                <div class="drawer-item__content">
+                  <div class="drawer-item__heading">
                     <div>
-                      <h3 class="cart-item__title"><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></h3>
+                      <h3 class="drawer-item__title">
+                        <a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a>
+                      </h3>
                       {% unless item.product.has_only_default_variant %}
-                        <p class="cart-item__meta">{{ item.variant.title }}</p>
+                        <p class="drawer-item__meta">{{ item.variant.title }}</p>
                       {% endunless %}
+                      {% if item.selling_plan_allocation %}
+                        <p class="drawer-item__meta">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                      {% endif %}
+                      {% for property in item.properties %}
+                        {% assign property_name_first_character = property.first | slice: 0 %}
+                        {% if property.last != blank and property_name_first_character != '_' %}
+                          <p class="drawer-item__meta">{{ property.first }}: {{ property.last }}</p>
+                        {% endif %}
+                      {% endfor %}
                     </div>
-                    <button class="cart-item__remove" type="button" aria-label="Remove {{ item.product.title }}" data-cart-remove data-line="{{ forloop.index }}">
+                    <button class="drawer-item__remove" type="button" aria-label="Remove {{ item.product.title | escape }} from bag" data-cart-remove data-line="{{ forloop.index }}">
                       Remove
                     </button>
                   </div>
 
-                  <div class="cart-item__bottom">
-                    <div class="price">{{ item.final_line_price | money }}</div>
-                    <div class="cart-item__controls">
+                  {% if item.line_level_discount_allocations.size > 0 %}
+                    <ul class="drawer-item__discount" role="list">
+                      {% for discount_allocation in item.line_level_discount_allocations %}
+                        <li>{% render 'icon', icon: 'check' %} {{ discount_allocation.discount_application.title }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+
+                  <div class="drawer-item__footer">
+                    <div class="drawer-item__quantity" aria-label="Quantity for {{ item.product.title | escape }}">
                       <button
-                        class="cart-item__qty-button"
+                        class="drawer-item__quantity-button"
                         type="button"
-                        aria-label="Decrease quantity for {{ item.product.title }}"
+                        aria-label="Decrease quantity for {{ item.product.title | escape }}"
                         data-cart-quantity
+                        data-cart-action="decrease"
                         data-line="{{ forloop.index }}"
                         data-quantity="{{ item.quantity | minus: 1 }}"
                       >
                         {% render 'icon', icon: 'minus' %}
                       </button>
-                      <span class="cart-item__qty-value">{{ item.quantity }}</span>
+                      <span class="drawer-item__quantity-value" aria-live="polite">{{ item.quantity }}</span>
                       <button
-                        class="cart-item__qty-button"
+                        class="drawer-item__quantity-button"
                         type="button"
-                        aria-label="Increase quantity for {{ item.product.title }}"
+                        aria-label="Increase quantity for {{ item.product.title | escape }}"
                         data-cart-quantity
+                        data-cart-action="increase"
                         data-line="{{ forloop.index }}"
                         data-quantity="{{ item.quantity | plus: 1 }}"
                       >
                         {% render 'icon', icon: 'plus' %}
                       </button>
+                    </div>
+
+                    <div class="drawer-item__price">
+                      {% if item.original_line_price != item.final_line_price %}
+                        <s>{{ item.original_line_price | money }}</s>
+                      {% endif %}
+                      <strong>{{ item.final_line_price | money }}</strong>
                     </div>
                   </div>
                 </div>
@@ -73,21 +111,23 @@
           </div>
         </div>
 
-        <div class="cart-drawer__footer">
-          <div class="panel cart-summary cart-summary--drawer">
-          <div class="cart-summary__row">
-            <span>{{ 'cart.general.subtotal' | t }}</span>
+        <footer class="cart-drawer__footer">
+          <div class="cart-drawer__subtotal">
+            <span>Subtotal</span>
             <strong>{{ cart.total_price | money }}</strong>
           </div>
-          <p class="cart-summary__note">Shipping and taxes are calculated at checkout.</p>
-          <div class="cart-summary__actions cart-summary__actions--drawer" style="margin-top: 1rem;">
-            <form action="{{ routes.cart_url }}" method="post">
-              <button class="button button--primary" type="submit" name="checkout">{{ 'cart.general.checkout' | t }}</button>
-            </form>
-            <a class="button button--secondary" href="{{ routes.cart_url }}">{{ 'cart.general.view_cart' | t }}</a>
+          <p class="cart-drawer__note">Shipping and taxes are calculated at checkout.</p>
+          <form class="cart-drawer__checkout" action="{{ routes.cart_url }}" method="post">
+            <button class="button button--primary" type="submit" name="checkout">
+              Secure checkout {% render 'icon', icon: 'arrow' %}
+            </button>
+          </form>
+          <a class="cart-drawer__view-cart" href="{{ routes.cart_url }}">Review your bag</a>
+          <div class="cart-drawer__assurance" aria-label="Order assurances">
+            <span>{% render 'icon', icon: 'check' %} Carefully packed</span>
+            <span>{% render 'icon', icon: 'check' %} Secure checkout</span>
           </div>
-        </div>
-        </div>
+        </footer>
       {% endif %}
     </div>
   </aside>

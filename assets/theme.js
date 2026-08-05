@@ -87,13 +87,14 @@ class LuxuryTheme {
 
   openCartDrawer() {
     if (!this.cartDrawer) return;
+    const wasOpen = this.cartDrawer.classList.contains('is-open');
     this.closeSearchPanel(false);
     this.closeMobileMenu(false);
     this.cartDrawer.inert = false;
     this.cartDrawer.setAttribute('aria-hidden', 'false');
     this.cartDrawer.classList.add('is-open');
     this.syncOverflowLock();
-    this.focusFirstControl(this.cartDrawer);
+    if (!wasOpen) this.focusFirstControl(this.cartDrawer);
   }
 
   closeCartDrawer(restoreFocus = true) {
@@ -164,7 +165,7 @@ class LuxuryTheme {
 
   focusFirstControl(container) {
     window.requestAnimationFrame(() => {
-      const firstControl = container.querySelector('[data-drawer-close], [data-search-close], input, button, a[href]');
+      const firstControl = container.querySelector('[data-drawer-close]:not(.drawer-backdrop), [data-search-close], input, button, a[href]');
       firstControl?.focus();
     });
   }
@@ -180,7 +181,7 @@ class LuxuryTheme {
     if (!overlay) return;
 
     const focusable = [...overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')]
-      .filter((element) => !element.hidden && element.offsetParent !== null);
+      .filter((element) => element.tabIndex >= 0 && !element.hidden && element.offsetParent !== null);
 
     if (focusable.length === 0) return;
 
@@ -279,7 +280,7 @@ class LuxuryTheme {
         event.preventDefault();
         const line = button.dataset.line;
         const quantity = Number(button.dataset.quantity);
-        await this.updateCartLine(line, quantity);
+        await this.updateCartLine(line, quantity, button);
       };
     });
 
@@ -287,12 +288,20 @@ class LuxuryTheme {
       button.onclick = async (event) => {
         event.preventDefault();
         const line = button.dataset.line;
-        await this.updateCartLine(line, 0);
+        await this.updateCartLine(line, 0, button);
       };
     });
   }
 
-  async updateCartLine(line, quantity) {
+  async updateCartLine(line, quantity, trigger) {
+    if (this.isUpdatingCart) return;
+    this.isUpdatingCart = true;
+    const lineItem = trigger?.closest('[data-cart-line]');
+    const action = trigger?.dataset.cartAction;
+    lineItem?.classList.add('is-updating');
+    lineItem?.setAttribute('aria-busy', 'true');
+    this.cartDrawer?.querySelector('[data-cart-drawer-root]')?.setAttribute('aria-busy', 'true');
+
     try {
       const response = await fetch(window.theme.routes.cartChange, {
         method: 'POST',
@@ -308,9 +317,24 @@ class LuxuryTheme {
       await this.refreshSections();
       this.openCartDrawer();
       this.bindCartActions();
+      this.announce(quantity === 0 ? 'Piece removed from your bag.' : 'Bag updated.');
+
+      if (quantity > 0 && action) {
+        const updatedControl = this.cartDrawer?.querySelector(
+          `[data-cart-quantity][data-line="${line}"][data-cart-action="${action}"]`
+        );
+        updatedControl?.focus();
+      } else {
+        this.cartDrawer?.querySelector('[data-drawer-close]')?.focus();
+      }
     } catch (error) {
       console.error(error);
       this.announce(window.theme.strings.cartError, true);
+    } finally {
+      this.isUpdatingCart = false;
+      lineItem?.classList.remove('is-updating');
+      lineItem?.removeAttribute('aria-busy');
+      this.cartDrawer?.querySelector('[data-cart-drawer-root]')?.removeAttribute('aria-busy');
     }
   }
 
@@ -322,7 +346,8 @@ class LuxuryTheme {
     const headerContainer = document.querySelector('[data-header-root]');
     if (!headerContainer) return;
 
-    const response = await fetch(`${window.location.origin}${window.location.pathname}?section_id=site-header`);
+    const response = await fetch(`${window.location.origin}${window.location.pathname}?section_id=site-header`, { cache: 'no-store' });
+    if (!response.ok) return;
     const html = await response.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const updated = doc.querySelector('[data-header-root]');
@@ -335,7 +360,8 @@ class LuxuryTheme {
     const drawerContainer = document.querySelector('[data-cart-drawer-root]');
     if (!drawerContainer) return;
 
-    const response = await fetch(`${window.location.origin}${window.location.pathname}?section_id=cart-drawer`);
+    const response = await fetch(`${window.location.origin}${window.location.pathname}?section_id=cart-drawer`, { cache: 'no-store' });
+    if (!response.ok) return;
     const html = await response.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const updated = doc.querySelector('[data-cart-drawer-root]');

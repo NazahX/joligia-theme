@@ -1,62 +1,106 @@
-<section class="section section--tight">
+<section class="cart-page section section--tight">
   <div class="section-shell">
-    <div class="section-heading">
-      <p class="eyebrow">Your bag</p>
-      <h1 class="section-heading__title">{{ 'cart.general.title' | t }}</h1>
-    </div>
+    <header class="cart-page__header">
+      <div>
+        <p class="eyebrow">Your selection</p>
+        <h1>Your bag</h1>
+      </div>
+      {% if cart.item_count > 0 %}
+        <p>{{ cart.item_count }} {% if cart.item_count == 1 %}piece{% else %}pieces{% endif %}, reserved for you while you shop.</p>
+      {% endif %}
+    </header>
 
     {% if cart.item_count == 0 %}
-      <div class="panel">
-        <p>{{ 'cart.general.empty' | t }}</p>
-        <div class="button-row" style="margin-top: 1rem;">
-          <a class="button button--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+      <div class="cart-page__empty">
+        <span class="cart-page__empty-icon">{% render 'icon', icon: 'bag' %}</span>
+        <div>
+          <h2>Your bag is waiting</h2>
+          <p>Explore the collection and find the piece that finishes your look.</p>
         </div>
+        <a class="button button--primary" href="{{ routes.all_products_collection_url }}">Shop the collection</a>
       </div>
     {% else %}
       <form action="{{ routes.cart_url }}" method="post" class="cart-page__grid">
-        <div class="cart-items">
+        <div class="cart-page__items">
           {% for item in cart.items %}
-            <article class="cart-item">
-              <a class="cart-item__image" href="{{ item.url }}">
+            <article class="cart-page-item">
+              <a class="cart-page-item__image" href="{{ item.url }}" aria-label="View {{ item.product.title | escape }}">
                 {% if item.image %}
-                  {{ item.image | image_url: width: 320 | image_tag: alt: item.product.title }}
+                  {{ item.image | image_url: width: 440 | image_tag: alt: item.product.title, loading: 'lazy', widths: '120, 180, 260, 360, 440', sizes: '(max-width: 749px) 96px, 156px' }}
                 {% else %}
                   {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
                 {% endif %}
               </a>
-              <div class="cart-item__details">
-                <div>
-                  <h3><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></h3>
-                  {% unless item.product.has_only_default_variant %}
-                    <p class="cart-item__meta">{{ item.variant.title }}</p>
-                  {% endunless %}
+
+              <div class="cart-page-item__content">
+                <div class="cart-page-item__heading">
+                  <div>
+                    <h2 class="cart-page-item__title"><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></h2>
+                    {% unless item.product.has_only_default_variant %}
+                      <p class="cart-page-item__meta">{{ item.variant.title }}</p>
+                    {% endunless %}
+                    {% if item.selling_plan_allocation %}
+                      <p class="cart-page-item__meta">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                    {% endif %}
+                    {% for property in item.properties %}
+                      {% assign property_name_first_character = property.first | slice: 0 %}
+                      {% if property.last != blank and property_name_first_character != '_' %}
+                        <p class="cart-page-item__meta">{{ property.first }}: {{ property.last }}</p>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+                  <a class="cart-page-item__remove" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }} from bag">Remove</a>
                 </div>
 
-                <div class="cart-item__row">
-                  <div class="field" style="max-width: 120px;">
+                {% if item.line_level_discount_allocations.size > 0 %}
+                  <ul class="cart-page-item__discount" role="list">
+                    {% for discount_allocation in item.line_level_discount_allocations %}
+                      <li>{% render 'icon', icon: 'check' %} {{ discount_allocation.discount_application.title }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+
+                <div class="cart-page-item__footer">
+                  <div class="cart-page-item__quantity" data-quantity-wrapper>
+                    <button type="button" aria-label="Decrease quantity for {{ item.product.title | escape }}" data-quantity-button="decrease">
+                      {% render 'icon', icon: 'minus' %}
+                    </button>
                     <label class="visually-hidden" for="CartQuantity-{{ forloop.index }}">Quantity for {{ item.product.title }}</label>
                     <input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+                    <button type="button" aria-label="Increase quantity for {{ item.product.title | escape }}" data-quantity-button="increase">
+                      {% render 'icon', icon: 'plus' %}
+                    </button>
                   </div>
-                  <div class="price">{{ item.final_line_price | money }}</div>
-                </div>
 
-                <a class="link-inline" href="{{ item.url_to_remove }}">Remove {% render 'icon', icon: 'arrow' %}</a>
+                  <div class="cart-page-item__price">
+                    {% if item.original_line_price != item.final_line_price %}
+                      <s>{{ item.original_line_price | money }}</s>
+                    {% endif %}
+                    <strong>{{ item.final_line_price | money }}</strong>
+                  </div>
+                </div>
               </div>
             </article>
           {% endfor %}
         </div>
 
-        <div class="panel cart-summary">
-          <div class="cart-summary__row">
-            <span>{{ 'cart.general.subtotal' | t }}</span>
+        <aside class="cart-page__summary" aria-label="Order summary">
+          <p class="cart-page__summary-eyebrow">Order summary</p>
+          <div class="cart-page__subtotal">
+            <span>Subtotal</span>
             <strong>{{ cart.total_price | money }}</strong>
           </div>
-          <p class="cart-item__meta">{{ section.settings.note }}</p>
-          <div class="button-row" style="margin-top: 1rem;">
-            <button class="button button--secondary" type="submit">Update bag</button>
-            <button class="button button--primary" type="submit" name="checkout">{{ 'cart.general.checkout' | t }}</button>
+          <p class="cart-page__note">{{ section.settings.note }}</p>
+          <div class="cart-page__actions">
+            <button class="button button--primary" type="submit" name="checkout">Secure checkout {% render 'icon', icon: 'arrow' %}</button>
+            <button class="cart-page__update" type="submit">Update bag</button>
           </div>
-        </div>
+          <div class="cart-page__assurance" aria-label="Order assurances">
+            <span>{% render 'icon', icon: 'check' %} Secure checkout</span>
+            <span>{% render 'icon', icon: 'check' %} Every order is carefully checked and packed</span>
+          </div>
+          <a class="cart-page__continue" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+        </aside>
       </form>
     {% endif %}
   </div>
