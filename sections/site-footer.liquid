@@ -30,14 +30,14 @@
       <div class="footer__nav">
         <p class="footer__nav-title">Explore</p>
         {% for link in linklists[footer_menu].links %}
-          <a href="{{ link.url }}">{{ link.title }}</a>
+          <a href="{{ link.url }}">{% render 'navigation-label', link: link %}</a>
         {% endfor %}
       </div>
 
       <div class="footer__nav">
         <p class="footer__nav-title">Information</p>
         {% for link in linklists[policy_menu].links %}
-          <a href="{{ link.url }}">{{ link.title }}</a>
+          <a href="{{ link.url }}">{% render 'navigation-label', link: link %}</a>
         {% endfor %}
       </div>
 
@@ -47,7 +47,9 @@
         {% form 'customer', class: 'newsletter-form' %}
           <input type="hidden" name="contact[tags]" value="newsletter">
           <div class="field">
+            <label class="visually-hidden" for="FooterNewsletter">{{ 'general.newsletter_form.label' | t }}</label>
             <input
+              id="FooterNewsletter"
               type="email"
               name="contact[email]"
               value="{{ form.email }}"
@@ -58,6 +60,12 @@
             >
           </div>
           <button class="button button--primary" type="submit">{{ 'general.newsletter_form.submit' | t }}</button>
+          {% if form.posted_successfully? %}
+            <p class="form-message form-message--success">{{ 'general.newsletter_form.success' | t }}</p>
+          {% endif %}
+          {% if form.errors %}
+            <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+          {% endif %}
         {% endform %}
       </div>
     </div>
@@ -87,7 +95,7 @@
     {
       "type": "textarea",
       "id": "brand_text",
-      "default": "Joligia balances dark romance with a cleaner finish: statement jewellery with edge, polish, and a distinctly feminine attitude.",
+      "default": "Joligia creates expressive jewellery with a cleaner finish: sculptural details, polished contrast, and a distinctly feminine point of view.",
       "label": "Brand text"
     },
     {
@@ -105,7 +113,7 @@
     {
       "type": "text",
       "id": "bottom_secondary",
-      "default": "Crafted for modern rituals.",
+      "default": "Distinctive by design.",
       "label": "Bottom secondary text"
     }
   ]

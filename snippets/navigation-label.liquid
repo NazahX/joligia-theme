@@ -1,0 +1,61 @@
+{% liquid
+  assign raw_title = link.title | strip
+  assign link_url = link.url | default: '' | downcase
+  assign label = raw_title
+
+  if link_url == routes.root_url or link_url == '/'
+    assign label = 'Home'
+  elsif link_url contains '/collections/all'
+    assign label = 'Shop all'
+  elsif link_url contains '/collections/new' or link_url contains '/collections/latest'
+    assign label = 'New arrivals'
+  elsif link_url contains '/pages/about'
+    assign label = 'About'
+  elsif link_url contains '/pages/contact'
+    assign label = 'Contact'
+  elsif link_url contains '/pages/faq' or link_url contains '/pages/frequently-asked'
+    assign label = 'FAQ'
+  elsif link_url == routes.search_url or link_url contains '/search'
+    assign label = 'Search'
+  elsif link_url == routes.cart_url or link_url contains '/cart'
+    assign label = 'Bag'
+  elsif link_url contains '/account'
+    assign label = 'Account'
+  else
+    case raw_title
+      when '首页', '首頁', '主页'
+        assign label = 'Home'
+      when '商店', '商城', '购物'
+        assign label = 'Shop'
+      when '全部商品', '所有产品', '全部产品', '目錄'
+        assign label = 'Shop all'
+      when '新品', '新品上市', '新品到货'
+        assign label = 'New arrivals'
+      when '珠宝', '首饰'
+        assign label = 'Jewellery'
+      when '项链'
+        assign label = 'Necklaces'
+      when '耳环', '耳饰'
+        assign label = 'Earrings'
+      when '戒指'
+        assign label = 'Rings'
+      when '手链', '手镯'
+        assign label = 'Bracelets'
+      when '系列', '产品系列'
+        assign label = 'Collections'
+      when '关于', '关于我们', '品牌故事'
+        assign label = 'About'
+      when '联系', '联系我们', '聯絡'
+        assign label = 'Contact'
+      when '常见问题', '问题解答'
+        assign label = 'FAQ'
+      when '搜索', '搜尋'
+        assign label = 'Search'
+      when '购物车'
+        assign label = 'Bag'
+      when '账户', '我的账户'
+        assign label = 'Account'
+    endcase
+  endif
+%}
+{{ label | escape }}

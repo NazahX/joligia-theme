@@ -4,7 +4,7 @@
       "type": "main-page",
       "settings": {
         "overline": "FAQ",
-        "intro": "<p>Answer the practical questions clearly so the rest of the site can stay clean and visually restrained.</p>"
+        "intro": "<p>Clear guidance on materials, delivery, returns, and care, all in one place.</p>"
       }
     },
     "faq": {
@@ -14,28 +14,28 @@
           "type": "faq",
           "settings": {
             "question": "What materials do you use?",
-            "answer": "<p>List your exact metals, finishes, stones, and sourcing notes here so customers can purchase with confidence.</p>"
+            "answer": "<p>Exact metal, plating, stone, and sizing details are listed on every product page. If you need help choosing a finish, contact Joligia customer care before ordering.</p>"
           }
         },
         "faq-2": {
           "type": "faq",
           "settings": {
             "question": "How long will delivery take?",
-            "answer": "<p>Use this block to summarize dispatch timing, shipping methods, and insured delivery if offered.</p>"
+            "answer": "<p>Orders are checked and carefully packed before dispatch. Delivery estimates are shown at checkout, and tracking is sent as soon as your parcel is on its way.</p>"
           }
         },
         "faq-3": {
           "type": "faq",
           "settings": {
             "question": "Do you offer returns or exchanges?",
-            "answer": "<p>Keep this answer aligned with your Shopify policy settings so the information stays consistent across the storefront.</p>"
+            "answer": "<p>Contact Joligia customer care within the returns window shown in the store policy. Items must be unworn and returned with their original packaging.</p>"
           }
         },
         "faq-4": {
           "type": "faq",
           "settings": {
             "question": "How should I care for my jewellery?",
-            "answer": "<p>Explain cleaning, storage, and wear considerations briefly and clearly.</p>"
+            "answer": "<p>Store each piece separately in a dry place. Avoid direct contact with perfume, lotions, water, and household chemicals, and gently wipe the surface with a soft cloth after wear.</p>"
           }
         }
       },

@@ -19,7 +19,11 @@
         {% endif %}
 
         {% if section.settings.secondary_label != blank %}
-          <a class="button button--secondary" href="{{ section.settings.secondary_link | default: routes.collections_url }}">
+          {% assign secondary_url = section.settings.secondary_link %}
+          {% if secondary_url == blank and pages.about != blank %}
+            {% assign secondary_url = pages.about.url %}
+          {% endif %}
+          <a class="button button--secondary" href="{{ secondary_url | default: '#Story' }}">
             {{ section.settings.secondary_label }}
           </a>
         {% endif %}
@@ -54,25 +58,25 @@
     {
       "type": "inline_richtext",
       "id": "heading",
-      "default": "Jewellery for the softer side of midnight.",
+      "default": "Jewellery with a beautifully sharper point of view.",
       "label": "Heading"
     },
     {
       "type": "richtext",
       "id": "text",
-      "default": "<p>Dark romance, sharp detail, and a polished finish that still feels clean, feminine, and expensive.</p>",
+      "default": "<p>Sculptural detail, romantic symbolism, and a polished finish, composed with restraint.</p>",
       "label": "Text"
     },
     {
       "type": "textarea",
       "id": "caption",
-      "default": "Joligia is built around statement pieces with bite: a little dangerous, a little delicate, and styled with restraint.",
+      "default": "A focused collection of chokers, necklaces, and statement accessories designed to bring distinction to a simple look.",
       "label": "Caption"
     },
     {
       "type": "text",
       "id": "primary_label",
-      "default": "Shop Joligia",
+      "default": "Shop the collection",
       "label": "Primary button label"
     },
     {
@@ -83,7 +87,7 @@
     {
       "type": "text",
       "id": "secondary_label",
-      "default": "Enter the world",
+      "default": "Our story",
       "label": "Secondary button label"
     },
     {
@@ -99,7 +103,7 @@
     {
       "type": "text",
       "id": "image_note",
-      "default": "Dark romance",
+      "default": "The signature edit",
       "label": "Image note"
     }
   ],

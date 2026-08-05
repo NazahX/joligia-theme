@@ -10,7 +10,9 @@
         {% form 'customer', class: 'newsletter-form', style: 'margin-top: 1.4rem;' %}
           <input type="hidden" name="contact[tags]" value="newsletter">
           <div class="field">
+            <label class="visually-hidden" for="Newsletter-{{ section.id }}">{{ 'general.newsletter_form.label' | t }}</label>
             <input
+              id="Newsletter-{{ section.id }}"
               type="email"
               name="contact[email]"
               value="{{ form.email }}"
@@ -21,6 +23,12 @@
             >
           </div>
           <button class="button button--primary" type="submit">{{ section.settings.button_label }}</button>
+          {% if form.posted_successfully? %}
+            <p class="form-message form-message--success">{{ 'general.newsletter_form.success' | t }}</p>
+          {% endif %}
+          {% if form.errors %}
+            <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+          {% endif %}
         {% endform %}
       </div>
     </div>
@@ -40,13 +48,13 @@
     {
       "type": "text",
       "id": "heading",
-      "default": "Join for drops, restocks, and after-dark previews.",
+      "default": "A little closer to what comes next.",
       "label": "Heading"
     },
     {
       "type": "textarea",
       "id": "text",
-      "default": "A restrained flow of updates from Joligia: new releases, styling notes, and first access to limited pieces.",
+      "default": "Join for new designs, thoughtful gifting ideas, restocks, and early access to limited Joligia releases.",
       "label": "Text"
     },
     {

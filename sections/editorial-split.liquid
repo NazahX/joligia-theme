@@ -1,4 +1,4 @@
-<section class="section">
+<section class="section" id="Story">
   <div class="section-shell editorial-split__grid">
     <div class="editorial-split__media">
       {% render 'responsive-image',
@@ -20,9 +20,13 @@
         <blockquote class="editorial-split__quote">{{ section.settings.quote }}</blockquote>
       {% endif %}
 
-      {% if section.settings.button_label != blank %}
+      {% assign story_url = section.settings.button_link %}
+      {% if story_url == blank and pages.about != blank %}
+        {% assign story_url = pages.about.url %}
+      {% endif %}
+      {% if section.settings.button_label != blank and story_url != blank %}
         <div class="button-row">
-          <a class="button button--secondary" href="{{ section.settings.button_link | default: routes.root_url }}">{{ section.settings.button_label }}</a>
+          <a class="button button--secondary" href="{{ story_url }}">{{ section.settings.button_label }}</a>
         </div>
       {% endif %}
     </div>
@@ -36,25 +40,25 @@
     {
       "type": "text",
       "id": "overline",
-      "default": "The world of Joligia",
+      "default": "The Joligia story",
       "label": "Overline"
     },
     {
       "type": "text",
       "id": "heading",
-      "default": "Dark-hearted jewellery, refined into a cleaner line.",
+      "default": "Romantic symbolism, sharpened into a cleaner line.",
       "label": "Heading"
     },
     {
       "type": "richtext",
       "id": "text",
-      "default": "<p>Joligia lives between romance and edge: softer silhouettes, sharper details, and styling that feels elevated instead of theatrical.</p>",
+      "default": "<p>Joligia balances hearts, roses, chainwork, and rich contrast with a calm editorial eye. The result is expressive jewellery that still feels deliberate and beautifully composed.</p>",
       "label": "Text"
     },
     {
       "type": "textarea",
       "id": "quote",
-      "default": "The mood is subtle menace with polish: feminine, controlled, and impossible to mistake for a generic jewellery brand.",
+      "default": "Statement jewellery does not need visual noise. It needs one clear idea, resolved beautifully.",
       "label": "Quote"
     },
     {

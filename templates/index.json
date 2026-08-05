@@ -13,23 +13,23 @@
       "type": "hero-editorial",
       "settings": {
         "overline": "Joligia",
-        "heading": "Jewellery for the softer side of midnight.",
-        "text": "<p>Dark romance, sharp detail, and a polished finish that still feels clean, feminine, and expensive.</p>",
-        "caption": "Joligia is built around statement pieces with bite: a little dangerous, a little delicate, and styled with restraint.",
-        "primary_label": "Shop Joligia",
+        "heading": "Jewellery with a beautifully sharper point of view.",
+        "text": "<p>Sculptural detail, romantic symbolism, and a polished finish, composed with restraint.</p>",
+        "caption": "A focused collection of chokers, necklaces, and statement accessories designed to bring distinction to a simple look.",
+        "primary_label": "Shop the collection",
         "primary_link": "",
-        "secondary_label": "Enter the world",
-        "secondary_link": "shopify://collections/all",
+        "secondary_label": "Our story",
+        "secondary_link": "",
         "image": "shopify://shop_images/IMG_2461.jpg",
-        "image_note": "Dark romance"
+        "image_note": "The signature edit"
       }
     },
     "featured": {
       "type": "featured-collection",
       "settings": {
-        "overline": "Dark edit",
-        "heading": "A sharp, curated drop with a little danger in it.",
-        "text": "<p>A tighter collection reads stronger here: less filler, more attitude, and enough space for each piece to feel intentional.</p>",
+        "overline": "The signature edit",
+        "heading": "A considered collection, made to be remembered.",
+        "text": "<p>Our launch edit is intentionally focused, giving every sculptural detail the space to feel distinctive, polished, and worth a closer look.</p>",
         "collection": "frontpage",
         "products_to_show": 4,
         "image_ratio": "portrait",
@@ -38,13 +38,49 @@
         "button_link": ""
       }
     },
+    "values": {
+      "type": "brand-values",
+      "blocks": {
+        "value-1": {
+          "type": "value",
+          "settings": {
+            "title": "Sculptural detail",
+            "text": "Every heart, rose, chain, and charm is selected for the way it contributes to the full silhouette."
+          }
+        },
+        "value-2": {
+          "type": "value",
+          "settings": {
+            "title": "Refined contrast",
+            "text": "Soft ribbons, polished metal, deep red, and black are balanced with enough restraint to keep each piece elevated."
+          }
+        },
+        "value-3": {
+          "type": "value",
+          "settings": {
+            "title": "Beautifully presented",
+            "text": "Every order is carefully checked and packaged to make gifting, or keeping it for yourself, feel special."
+          }
+        }
+      },
+      "block_order": [
+        "value-1",
+        "value-2",
+        "value-3"
+      ],
+      "settings": {
+        "overline": "The Joligia standard",
+        "heading": "Thoughtful from first detail to final presentation.",
+        "text": "<p>Premium is felt in the details: expressive design, careful finishing, and an experience that stays calm and considered at every step.</p>"
+      }
+    },
     "story": {
       "type": "editorial-split",
       "settings": {
-        "overline": "The world of Joligia",
-        "heading": "Dark-hearted jewellery, refined into a cleaner line.",
-        "text": "<p>Joligia lives between romance and edge: softer silhouettes, sharper details, and styling that feels elevated instead of theatrical.</p>",
-        "quote": "The mood is subtle menace with polish: feminine, controlled, and impossible to mistake for a generic jewellery brand.",
+        "overline": "The Joligia story",
+        "heading": "Romantic symbolism, sharpened into a cleaner line.",
+        "text": "<p>Joligia balances hearts, roses, chainwork, and rich contrast with a calm editorial eye. The result is expressive jewellery that still feels deliberate and beautifully composed.</p>",
+        "quote": "Statement jewellery does not need visual noise. It needs one clear idea, resolved beautifully.",
         "button_label": "About Joligia",
         "button_link": "",
         "image": "shopify://shop_images/IMG_7759.jpg"
@@ -56,7 +92,7 @@
         "testimonial-1": {
           "type": "testimonial",
           "settings": {
-            "quote": "It has that darker, more dangerous energy I wanted, but it still feels polished and expensive in person.",
+            "quote": "The detailing is even better in person. It feels expressive, but the finish still looks polished and considered.",
             "name": "Alyssa M.",
             "meta": "Verified customer"
           }
@@ -64,7 +100,7 @@
         "testimonial-2": {
           "type": "testimonial",
           "settings": {
-            "quote": "The design is edgier than most jewellery I see online, but the finish is clean enough to wear every day.",
+            "quote": "I bought one as a gift and kept another for myself. The packaging made both feel genuinely special.",
             "name": "Camille R.",
             "meta": "Repeat customer"
           }
@@ -72,7 +108,7 @@
         "testimonial-3": {
           "type": "testimonial",
           "settings": {
-            "quote": "The whole brand feels curated. Nothing looks mass-market, and the details have real personality.",
+            "quote": "It looks delicate but still has presence. I have worn it almost every day since it arrived.",
             "name": "Nadia T.",
             "meta": "Gifted and kept one for myself"
           }
@@ -85,8 +121,8 @@
       ],
       "settings": {
         "overline": "What customers say",
-        "heading": "Loved for the edge, kept for the finish.",
-        "text": "<p>The strongest proof for Joligia is simple: the pieces feel distinctive, wearable, and more elevated in person.</p>"
+        "heading": "Chosen for the detail. Loved for the finish.",
+        "text": "<p>Thoughtful details, beautiful presentation, and jewellery that feels even more special when it arrives.</p>"
       }
     },
     "faq": {
@@ -96,21 +132,21 @@
           "type": "faq",
           "settings": {
             "question": "What materials do you use?",
-            "answer": "<p>List your plated or solid metal details, stone notes, and finish information clearly on each product page.</p>"
+            "answer": "<p>Exact metal, plating, stone, and sizing details are shown on each product page so you can choose with confidence.</p>"
           }
         },
         "faq-2": {
           "type": "faq",
           "settings": {
             "question": "How quickly do orders ship?",
-            "answer": "<p>Set dispatch expectations in Shopify, then repeat a concise version here to reduce hesitation.</p>"
+            "answer": "<p>Orders are carefully checked before dispatch. Tracking is sent as soon as your parcel is on its way.</p>"
           }
         },
         "faq-3": {
           "type": "faq",
           "settings": {
             "question": "Can I return a piece?",
-            "answer": "<p>Returns are handled according to your store policy. Keep this answer clear, calm, and easy to trust.</p>"
+            "answer": "<p>Contact Joligia customer care within the returns window shown in the store policy. Items must be unworn and returned in their original packaging.</p>"
           }
         }
       },
@@ -121,8 +157,8 @@
       ],
       "settings": {
         "overline": "Ordering notes",
-        "heading": "Clear answers, so the mood stays uninterrupted.",
-        "text": "<p>Keep the practical details easy to trust and let the rest of the site stay focused on product and atmosphere.</p>",
+        "heading": "Everything you need to order with confidence.",
+        "text": "<p>Simple guidance on materials, delivery, care, and returns, with no surprises between choosing your piece and receiving it.</p>",
         "button_label": "Read the FAQ",
         "button_link": ""
       }
@@ -158,17 +194,17 @@
         "gallery-3"
       ],
       "settings": {
-        "overline": "After dark",
-        "heading": "Let the imagery feel seductive, polished, and a little untouchable.",
-        "text": "<p>Replace these placeholders with campaign photography, detail crops, and studio imagery that pushes the darker Joligia mood.</p>"
+        "overline": "The Joligia edit",
+        "heading": "Sculptural details, styled with a modern point of view.",
+        "text": "<p>A closer look at the finishes, forms, and expressive details that make every Joligia piece feel considered.</p>"
       }
     },
     "newsletter": {
       "type": "newsletter-signup",
       "settings": {
         "overline": "Inner circle",
-        "heading": "Join for drops, restocks, and after-dark previews.",
-        "text": "A restrained flow of updates from Joligia: new releases, styling notes, and first access to limited pieces.",
+        "heading": "A little closer to what comes next.",
+        "text": "Join for new designs, thoughtful gifting ideas, restocks, and early access to limited Joligia releases.",
         "button_label": "Join Joligia"
       }
     }
@@ -176,6 +212,7 @@
   "order": [
     "hero",
     "featured",
+    "values",
     "story",
     "social-proof",
     "faq",

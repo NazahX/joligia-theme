@@ -1,12 +1,12 @@
-# Lumera Jewellery Theme
+# Joligia Jewellery Theme
 
-Premium Shopify Online Store 2.0 theme scaffolded for a small, curated jewellery launch and designed to scale cleanly as the catalog grows.
+Premium Shopify Online Store 2.0 theme for Joligia, designed around a curated statement-jewellery launch and built to scale cleanly as the catalogue grows.
 
 ## Replace First
 
 - Upload your real logo in `Theme settings > Logo`.
 - Replace homepage imagery in the homepage sections inside the Shopify customizer.
-- Update placeholder brand copy in the customizer for homepage sections, footer, About page, FAQ page, and announcement bar.
+- Review brand copy in the customizer for homepage sections, footer, About page, FAQ page, and announcement bar.
 - Connect menus in the header and footer section settings.
 
 ## Recommended Customizer Pass
@@ -15,7 +15,7 @@ Premium Shopify Online Store 2.0 theme scaffolded for a small, curated jewellery
 2. Adjust `Logo width` so the mark feels balanced on desktop and mobile.
 3. Review `Announcement bar`, `Header`, `Hero`, `Featured collection`, `Testimonials`, `Newsletter`, and `Footer`.
 4. Assign a featured collection for launch so the small catalog feels intentional.
-5. Populate product metafields or descriptions later if you want richer PDP storytelling.
+5. Keep product descriptions and material details current in Shopify Admin so every product page remains specific and trustworthy.
 
 ## Theme Structure
 

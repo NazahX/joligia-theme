@@ -14,7 +14,8 @@
 
       <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
         <div class="field">
-          <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+          <label class="visually-hidden" for="MainSearch">{{ 'general.search.heading' | t }}</label>
+          <input id="MainSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
         </div>
         <button class="button button--primary" type="submit">{{ 'general.search.submit' | t }}</button>
       </form>

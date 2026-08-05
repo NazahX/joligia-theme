@@ -4,15 +4,15 @@
       "type": "main-page",
       "settings": {
         "overline": "Contact",
-        "intro": "<p>Use this page for customer care, order questions, and styling support.</p>"
+        "intro": "<p>Questions about an order, styling, gifting, or product care? Joligia customer care is here to help.</p>"
       }
     },
     "form": {
       "type": "contact-form",
       "settings": {
         "overline": "Customer care",
-        "heading": "We're here for order support, gifting questions, and product guidance.",
-        "text": "<p>Set expectations clearly and keep the form light. Luxury support should feel calm and efficient.</p>",
+        "heading": "Considered support, from choosing your piece to caring for it.",
+        "text": "<p>Send us a message with your order number where relevant. We will reply with clear guidance as soon as possible.</p>",
         "button_label": "Send message"
       }
     }

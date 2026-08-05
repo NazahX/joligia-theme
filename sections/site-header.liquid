@@ -16,7 +16,34 @@
         <nav class="site-header__nav" aria-label="Primary">
           <ul class="site-header__nav-list">
             {% for link in linklists[nav_menu].links %}
-              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              <li class="site-header__nav-item">
+                {% if link.links != blank %}
+                  <details class="nav-dropdown" data-nav-dropdown>
+                    <summary class="site-header__nav-link">
+                      <span>{% render 'navigation-label', link: link %}</span>
+                      {% render 'icon', icon: 'chevron-down' %}
+                    </summary>
+                    <div class="nav-dropdown__panel">
+                      <p class="nav-dropdown__eyebrow">Explore</p>
+                      <a class="nav-dropdown__featured" href="{{ link.url }}">
+                        <span>View all</span>
+                        {% render 'icon', icon: 'arrow' %}
+                      </a>
+                      <div class="nav-dropdown__links">
+                        {% for child_link in link.links %}
+                          <a href="{{ child_link.url }}"{% if child_link.current %} aria-current="page"{% endif %}>
+                            {% render 'navigation-label', link: child_link %}
+                          </a>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  </details>
+                {% else %}
+                  <a class="site-header__nav-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                    {% render 'navigation-label', link: link %}
+                  </a>
+                {% endif %}
+              </li>
             {% endfor %}
           </ul>
         </nav>
@@ -51,11 +78,14 @@
     </div>
   </div>
 
-  <div class="mobile-menu" data-mobile-menu>
+  <div class="mobile-menu" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
     <div class="drawer-backdrop" data-mobile-menu-toggle></div>
     <div class="mobile-menu__panel">
       <div class="drawer-header">
-        <p class="drawer-title">{{ shop.name }}</p>
+        <div>
+          <p class="eyebrow">Menu</p>
+          <p class="drawer-title">{{ shop.name }}</p>
+        </div>
         <button class="drawer-close" type="button" aria-label="{{ 'accessibility.close_menu' | t }}" data-mobile-menu-toggle>
           {% render 'icon', icon: 'close' %}
         </button>
@@ -66,35 +96,52 @@
           {% if link.links != blank %}
             <details class="mobile-menu__submenu">
               <summary>
-                <span>{{ link.title }}</span>
+                <span>{% render 'navigation-label', link: link %}</span>
                 {% render 'icon', icon: 'chevron-down' %}
               </summary>
               <div class="mobile-menu__submenu-links">
+                <a class="mobile-menu__view-all" href="{{ link.url }}">View all</a>
                 {% for child_link in link.links %}
-                  <a href="{{ child_link.url }}">{{ child_link.title }}</a>
+                  <a href="{{ child_link.url }}"{% if child_link.current %} aria-current="page"{% endif %}>
+                    {% render 'navigation-label', link: child_link %}
+                  </a>
                 {% endfor %}
               </div>
             </details>
           {% else %}
-            <a href="{{ link.url }}">{{ link.title }}</a>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+              {% render 'navigation-label', link: link %}
+            </a>
           {% endif %}
         {% endfor %}
       </nav>
+
+      <div class="mobile-menu__footer">
+        <p>{{ section.settings.mobile_note }}</p>
+        <div class="mobile-menu__utility">
+          <button type="button" data-search-open>{% render 'icon', icon: 'search' %} Search</button>
+          {% if settings.enable_account_icon %}
+            <a href="{{ routes.account_url }}">{% render 'icon', icon: 'account' %} Account</a>
+          {% endif %}
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="search-panel" data-search-panel>
+  <div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-labelledby="SearchPanelTitle" aria-hidden="true" inert>
     <div class="drawer-backdrop" data-search-close></div>
     <div class="search-panel__panel">
       <div class="drawer-header">
-        <h2 class="drawer-title">{{ 'general.search.heading' | t }}</h2>
+        <h2 class="drawer-title" id="SearchPanelTitle">{{ 'general.search.heading' | t }}</h2>
         <button class="drawer-close" type="button" aria-label="{{ 'accessibility.close_search' | t }}" data-search-close>
           {% render 'icon', icon: 'close' %}
         </button>
       </div>
       <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
         <div class="field">
+          <label class="visually-hidden" for="HeaderSearch">{{ 'general.search.heading' | t }}</label>
           <input
+            id="HeaderSearch"
             type="search"
             name="q"
             placeholder="{{ 'general.search.placeholder' | t }}"
@@ -122,6 +169,12 @@
       "id": "transparent_on_home",
       "default": false,
       "label": "Transparent on home page"
+    },
+    {
+      "type": "text",
+      "id": "mobile_note",
+      "default": "Expressive jewellery, refined with restraint.",
+      "label": "Mobile menu note"
     }
   ]
 }

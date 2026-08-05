@@ -4,7 +4,7 @@
       "type": "main-page",
       "settings": {
         "overline": "About",
-        "intro": "<p>Share the founding perspective, material philosophy, and overall design intent behind the brand.</p>"
+        "intro": "<p>Joligia creates expressive jewellery through romantic symbols, sculptural metalwork, and a refined editorial point of view.</p>"
       }
     },
     "story": {
@@ -12,8 +12,8 @@
       "settings": {
         "overline": "Our perspective",
         "heading": "The collection is built on calm confidence, not excess.",
-        "text": "<p>Use this section to explain why the brand exists, what makes the aesthetic distinct, and how the pieces are meant to be worn.</p>",
-        "quote": "We believe modern jewellery should feel light, intentional, and lasting enough to become part of someone's real routine.",
+        "text": "<p>We believe statement jewellery feels most luxurious when the idea is clear. Every Joligia design balances dramatic detail with proportion, polish, and ease of wear.</p>",
+        "quote": "Romantic, graphic, and composed with enough restraint to let every detail land.",
         "button_label": "Shop the collection"
       }
     },
@@ -23,30 +23,30 @@
         "value-1": {
           "type": "value",
           "settings": {
-            "title": "Premium restraint",
-            "text": "Luxury is communicated through proportion, finish, and clarity rather than heavy visual signals."
+            "title": "Sculptural by design",
+            "text": "Every heart, rose, chain, and charm is considered as part of one complete silhouette."
           }
         },
         "value-2": {
           "type": "value",
           "settings": {
-            "title": "Daily sophistication",
-            "text": "The pieces are meant to move seamlessly from morning styling to evening wear."
+            "title": "Made for real life",
+            "text": "Clean proportions and an easy-to-style finish help each piece move naturally through the day."
           }
         },
         "value-3": {
           "type": "value",
           "settings": {
-            "title": "Curated growth",
-            "text": "The launch starts focused, but the system is built to scale elegantly as collections expand."
+            "title": "Thoughtfully presented",
+            "text": "From product detail to packaging, every touchpoint is designed to make the experience feel considered."
           }
         }
       },
       "block_order": ["value-1", "value-2", "value-3"],
       "settings": {
         "overline": "What matters",
-        "heading": "A premium point of view is built from consistency.",
-        "text": "<p>Keep this section concise and specific so the brand story remains believable and clear.</p>"
+        "heading": "Expressive jewellery, considered at every touchpoint.",
+        "text": "<p>Joligia is built around clarity, care, and the confidence of a distinctive detail resolved beautifully.</p>"
       }
     }
   },
