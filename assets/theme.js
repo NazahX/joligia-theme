@@ -39,7 +39,9 @@ class LuxuryTheme {
 
       if (openSearch) {
         event.preventDefault();
-        this.lastTrigger = openSearch;
+        this.lastTrigger = openSearch.closest('[data-mobile-menu]')
+          ? document.querySelector('[aria-controls="MobileMenu"]')
+          : openSearch;
         this.openSearchPanel();
       }
 
@@ -50,8 +52,12 @@ class LuxuryTheme {
 
       if (menuToggle) {
         event.preventDefault();
-        this.lastTrigger = menuToggle;
-        this.toggleMobileMenu();
+        if (this.mobileMenu?.hasAttribute('open')) {
+          this.closeMobileMenu();
+        } else {
+          this.lastTrigger = menuToggle;
+          this.toggleMobileMenu();
+        }
       }
     });
 
@@ -139,6 +145,7 @@ class LuxuryTheme {
       this.mobileMenu.inert = false;
       this.mobileMenu.setAttribute('aria-hidden', 'false');
       this.mobileMenu.setAttribute('open', 'open');
+      document.querySelector('[aria-controls="MobileMenu"]')?.setAttribute('aria-expanded', 'true');
       this.syncOverflowLock();
       this.focusFirstControl(this.mobileMenu);
     }
@@ -150,6 +157,7 @@ class LuxuryTheme {
     this.mobileMenu.removeAttribute('open');
     this.mobileMenu.setAttribute('aria-hidden', 'true');
     this.mobileMenu.inert = true;
+    document.querySelector('[aria-controls="MobileMenu"]')?.setAttribute('aria-expanded', 'false');
     this.syncOverflowLock();
     if (restoreFocus && wasOpen) this.restoreFocus();
   }
