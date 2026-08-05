@@ -3,7 +3,7 @@
     <div class="collection-hero__inner">
       <p class="eyebrow">{{ section.settings.overline }}</p>
       <h1 class="collection-hero__title">{{ collection.title }}</h1>
-      {% if collection.description != blank %}
+      {% if section.settings.use_collection_description and collection.description != blank %}
         <div class="collection-hero__text rte">{{ collection.description }}</div>
       {% elsif section.settings.fallback_text != blank %}
         <div class="collection-hero__text rte">{{ section.settings.fallback_text }}</div>
@@ -44,8 +44,14 @@
     {
       "type": "richtext",
       "id": "fallback_text",
-      "default": "<p>A tight edit of dark-romantic pieces with cleaner lines, sharper detail, and a polished finish.</p>",
+      "default": "<p>A considered collection of sculptural jewellery and accessories, balanced with clean lines and a polished finish.</p>",
       "label": "Fallback text"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_collection_description",
+      "default": false,
+      "label": "Use collection description"
     },
     {
       "type": "checkbox",
@@ -56,7 +62,7 @@
     {
       "type": "text",
       "id": "meta_note",
-      "default": "Curated for a sharper, more elevated mood.",
+      "default": "Expressive detail, refined with restraint.",
       "label": "Meta note"
     }
   ]

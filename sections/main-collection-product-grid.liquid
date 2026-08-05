@@ -1,3 +1,7 @@
+{% liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+%}
+
 {% paginate collection.products by section.settings.products_per_page %}
   <section class="section section--tight">
     <div class="section-shell collection-display">
@@ -10,6 +14,118 @@
           <p class="collection-display__meta">{{ 'collections.general.products_with_count' | t: count: collection.products_count }}</p>
         </div>
 
+        <details class="collection-tools">
+          <summary class="collection-tools__toggle">
+            <span>{{ 'collections.general.filters' | t }} &amp; {{ 'collections.general.sort_by' | t }}</span>
+            {% render 'icon', icon: 'chevron-down' %}
+          </summary>
+
+          <form class="collection-tools__content" action="{{ collection.url }}" method="get" id="CollectionFilters">
+            <div class="collection-facets" aria-label="{{ 'collections.general.filters' | t }}">
+              {% for filter in collection.filters %}
+                <details class="facet-dropdown" data-facet-dropdown>
+                  <summary>
+                    <span>{{ filter.label }}</span>
+                    {% if filter.active_values.size > 0 %}
+                      <span class="facet-dropdown__count">{{ filter.active_values.size }}</span>
+                    {% endif %}
+                    {% render 'icon', icon: 'chevron-down' %}
+                  </summary>
+
+                  <div class="facet-dropdown__panel">
+                    {% case filter.type %}
+                      {% when 'boolean', 'list' %}
+                        <ul class="facet-list" role="list">
+                          {% for value in filter.values %}
+                            <li>
+                              <label class="facet-checkbox" for="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}">
+                                <input
+                                  id="Filter-{{ filter.param_name | escape }}-{{ forloop.index }}"
+                                  type="checkbox"
+                                  name="{{ value.param_name }}"
+                                  value="{{ value.value }}"
+                                  {% if value.active %}checked{% endif %}
+                                  {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                                >
+                                <span>{{ value.label }}</span>
+                                <span class="facet-checkbox__count">{{ value.count }}</span>
+                              </label>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% when 'price_range' %}
+                        <div class="facet-price">
+                          <div class="field">
+                            <label for="Filter-{{ filter.min_value.param_name }}">From</label>
+                            <input
+                              id="Filter-{{ filter.min_value.param_name }}"
+                              name="{{ filter.min_value.param_name }}"
+                              type="number"
+                              min="0"
+                              placeholder="0"
+                              {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            >
+                          </div>
+                          <div class="field">
+                            <label for="Filter-{{ filter.max_value.param_name }}">To</label>
+                            <input
+                              id="Filter-{{ filter.max_value.param_name }}"
+                              name="{{ filter.max_value.param_name }}"
+                              type="number"
+                              min="0"
+                              placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                              {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            >
+                          </div>
+                        </div>
+                    {% endcase %}
+                    <button class="button button--primary facet-dropdown__apply" type="submit">Apply</button>
+                  </div>
+                </details>
+              {% endfor %}
+            </div>
+
+            <div class="collection-sort">
+              <label for="SortBy">{{ 'collections.general.sort_by' | t }}</label>
+              <div class="field field--select">
+                <select id="SortBy" name="sort_by" data-sort-select>
+                  {% for option in collection.sort_options %}
+                    <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+                  {% endfor %}
+                </select>
+                <span class="field__select-icon">{% render 'icon', icon: 'chevron-down' %}</span>
+              </div>
+            </div>
+
+            <noscript>
+              <button class="button button--primary" type="submit">Apply</button>
+            </noscript>
+          </form>
+        </details>
+
+        {% assign has_active_filters = false %}
+        {% for filter in collection.filters %}
+          {% if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value %}
+            {% assign has_active_filters = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if has_active_filters %}
+          <div class="active-filters">
+            {% for filter in collection.filters %}
+              {% for value in filter.active_values %}
+                <a href="{{ value.url_to_remove }}">{{ value.label }} {% render 'icon', icon: 'close' %}</a>
+              {% endfor %}
+              {% if filter.type == 'price_range' %}
+                {% if filter.min_value.value or filter.max_value.value %}
+                  <a href="{{ filter.url_to_remove }}">Price {% render 'icon', icon: 'close' %}</a>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            <a class="active-filters__clear" href="{{ collection.url }}?sort_by={{ sort_by }}">Clear all</a>
+          </div>
+        {% endif %}
+
         <div class="product-grid product-grid--collection">
           {% for product in collection.products %}
             {% render 'product-card', product: product, image_ratio: section.settings.image_ratio, show_secondary: section.settings.show_secondary_image %}
@@ -17,18 +133,22 @@
         </div>
 
         {% if paginate.pages > 1 %}
-          <div class="collection-pagination">
+          <nav class="collection-pagination" aria-label="Pagination">
             {% if paginate.previous %}
               <a class="button button--secondary" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
             {% endif %}
+            <span class="collection-pagination__status">{{ paginate.current_page }} / {{ paginate.pages }}</span>
             {% if paginate.next %}
               <a class="button button--secondary" href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
             {% endif %}
-          </div>
+          </nav>
         {% endif %}
       {% else %}
-        <div class="panel">
+        <div class="panel collection-empty">
+          <p class="eyebrow">Collection</p>
+          <h2>More pieces are being prepared.</h2>
           <p>{{ 'collections.general.empty' | t }}</p>
+          <a class="button button--primary" href="{{ routes.all_products_collection_url }}">Shop all jewellery</a>
         </div>
       {% endif %}
     </div>
@@ -52,7 +172,7 @@
       "type": "select",
       "id": "image_ratio",
       "label": "Image ratio",
-      "default": "square",
+      "default": "portrait",
       "options": [
         { "value": "portrait", "label": "Portrait" },
         { "value": "square", "label": "Square" }
@@ -67,13 +187,13 @@
     {
       "type": "text",
       "id": "grid_overline",
-      "default": "Curated selection",
+      "default": "The collection",
       "label": "Grid overline"
     },
     {
       "type": "textarea",
       "id": "intro_text",
-      "default": "A quieter presentation gives each piece more room to feel deliberate, elevated, and desirable.",
+      "default": "A considered edit of sculptural jewellery and accessories, presented with room for every detail to be seen.",
       "label": "Intro text"
     }
   ]

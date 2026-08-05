@@ -2,7 +2,7 @@
   assign target = product_or_variant | default: product
 %}
 
-<div class="price">
+<div class="price"{% if product_price %} data-product-price{% endif %}>
   {% if target.compare_at_price > target.price %}
     <span class="price__sale">{{ target.price | money }}</span>
     <span class="price__compare">{{ target.compare_at_price | money }}</span>

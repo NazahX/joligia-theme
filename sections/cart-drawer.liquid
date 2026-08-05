@@ -1,7 +1,7 @@
-<div class="cart-drawer" data-cart-drawer>
+<div class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}" aria-hidden="true" inert>
   <div class="drawer-backdrop" data-drawer-close></div>
   <aside class="cart-drawer__panel" aria-label="{{ 'cart.general.title' | t }}">
-    <div data-cart-drawer-root>
+    <div data-cart-drawer-root aria-live="polite">
       <div class="drawer-header">
         <h2 class="drawer-title">{{ 'cart.general.title' | t }}</h2>
         <button class="drawer-close" type="button" aria-label="{{ 'accessibility.close_cart' | t }}" data-drawer-close>
@@ -31,12 +31,12 @@
                 <div class="cart-item__details">
                   <div class="cart-item__top">
                     <div>
-                      <h3 class="cart-item__title"><a href="{{ item.url }}">{{ item.product.title }}</a></h3>
+                      <h3 class="cart-item__title"><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></h3>
                       {% unless item.product.has_only_default_variant %}
                         <p class="cart-item__meta">{{ item.variant.title }}</p>
                       {% endunless %}
                     </div>
-                    <button class="cart-item__remove" type="button" data-cart-remove data-line="{{ forloop.index }}">
+                    <button class="cart-item__remove" type="button" aria-label="Remove {{ item.product.title }}" data-cart-remove data-line="{{ forloop.index }}">
                       Remove
                     </button>
                   </div>
@@ -47,6 +47,7 @@
                       <button
                         class="cart-item__qty-button"
                         type="button"
+                        aria-label="Decrease quantity for {{ item.product.title }}"
                         data-cart-quantity
                         data-line="{{ forloop.index }}"
                         data-quantity="{{ item.quantity | minus: 1 }}"
@@ -57,6 +58,7 @@
                       <button
                         class="cart-item__qty-button"
                         type="button"
+                        aria-label="Increase quantity for {{ item.product.title }}"
                         data-cart-quantity
                         data-line="{{ forloop.index }}"
                         data-quantity="{{ item.quantity | plus: 1 }}"

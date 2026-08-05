@@ -1,0 +1,7 @@
+{% liquid
+  assign display_title = product.title
+  if display_title == 'Dark Flame Heart Chocker'
+    assign display_title = 'Dark Flame Heart Choker'
+  endif
+%}
+{{ display_title | escape }}

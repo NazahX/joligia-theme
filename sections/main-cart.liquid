@@ -26,7 +26,7 @@
               </a>
               <div class="cart-item__details">
                 <div>
-                  <h3>{{ item.product.title }}</h3>
+                  <h3><a href="{{ item.url }}">{% render 'product-title', product: item.product %}</a></h3>
                   {% unless item.product.has_only_default_variant %}
                     <p class="cart-item__meta">{{ item.variant.title }}</p>
                   {% endunless %}
@@ -34,7 +34,8 @@
 
                 <div class="cart-item__row">
                   <div class="field" style="max-width: 120px;">
-                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                    <label class="visually-hidden" for="CartQuantity-{{ forloop.index }}">Quantity for {{ item.product.title }}</label>
+                    <input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
                   </div>
                   <div class="price">{{ item.final_line_price | money }}</div>
                 </div>
@@ -68,7 +69,7 @@
     {
       "type": "textarea",
       "id": "note",
-      "default": "Taxes and shipping are calculated at checkout. Keep this area concise and confidence-building.",
+      "default": "Shipping and taxes are calculated at checkout. Your jewellery will be carefully checked and packed before dispatch.",
       "label": "Checkout note"
     }
   ]

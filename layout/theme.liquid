@@ -18,15 +18,30 @@
     {{ settings.type_heading_font | font_face: font_display: 'swap' }}
     {{ heading_font_bold | font_face: font_display: 'swap' }}
 
+    {% liquid
+      assign document_title = page_title
+      assign document_description = page_description
+      if template.name == 'product'
+        capture document_title
+          render 'product-title', product: product
+        endcapture
+        capture document_description
+          render 'product-description', product: product
+        endcapture
+        assign document_title = document_title | strip
+        assign document_description = document_description | strip_html | strip_newlines | strip | truncate: 160
+      endif
+    %}
+
     <title>
-      {{ page_title }}
+      {{ document_title }}
       {%- if current_tags %} | {{ current_tags | join: ', ' }}{% endif -%}
       {%- if current_page != 1 %} | Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+      {%- unless document_title contains shop.name %} | {{ shop.name }}{% endunless -%}
     </title>
 
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- if document_description -%}
+      <meta name="description" content="{{ document_description | escape }}">
     {%- endif -%}
 
     {{ content_for_header }}
@@ -73,6 +88,7 @@
     {% section 'announcement-bar' %}
     {% section 'site-header' %}
     {% section 'cart-drawer' %}
+    <div class="theme-toast" data-theme-toast role="status" aria-live="polite" aria-atomic="true"></div>
 
     <main id="MainContent" class="site-main" role="main">
       {{ content_for_layout }}

@@ -7,39 +7,39 @@
           "type": "detail",
           "settings": {
             "heading": "Materials",
-            "content": "<p>Describe metals, finishes, stones, and sizing notes here.</p>"
+            "content": "<p>Each design is chosen for a polished finish, comfortable wear, and lasting visual appeal. Refer to the product specification for exact metal, plating, stone, and sizing details.</p>"
           }
         },
         "care": {
           "type": "detail",
           "settings": {
             "heading": "Care",
-            "content": "<p>Explain how to store, clean, and preserve the finish for everyday wear.</p>"
+            "content": "<p>Store your jewellery separately in a dry place. Avoid direct contact with perfume, lotions, and household chemicals, and gently wipe the piece with a soft cloth after wear.</p>"
           }
         },
         "shipping": {
           "type": "detail",
           "settings": {
             "heading": "Shipping",
-            "content": "<p>Add dispatch timing, insured delivery details, and packaging notes here.</p>"
+            "content": "<p>Orders are carefully checked and packed before dispatch. Tracking is provided as soon as your parcel is on its way, and every piece arrives in gift-ready Joligia packaging.</p>"
           }
         },
         "returns": {
           "type": "detail",
           "settings": {
             "heading": "Returns",
-            "content": "<p>Summarize your returns policy in a short, reassuring format.</p>"
+            "content": "<p>If your piece is not quite right, contact Joligia customer care within the returns window shown in the store policy. Items must be unworn and returned with their original packaging.</p>"
           }
         }
       },
       "block_order": ["materials", "care", "shipping", "returns"],
       "settings": {
         "eyebrow": "Signature piece",
-        "subtitle": "A refined design with premium presence, made to feel elevated from first impression through daily wear.",
+        "subtitle": "A distinctive design with a refined finish, created to bring focus and character to a simple look.",
         "show_dynamic_checkout": false,
-        "trust_item_1": "Complimentary insured shipping on every order.",
-        "trust_item_2": "Beautiful packaging suitable for gifting.",
-        "trust_item_3": "Straightforward returns according to store policy."
+        "trust_item_1": "Secure checkout and tracked delivery.",
+        "trust_item_2": "Presented in beautiful, gift-ready packaging.",
+        "trust_item_3": "Clear care and returns guidance with every order."
       }
     },
     "related": {

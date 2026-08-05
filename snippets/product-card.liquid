@@ -36,7 +36,7 @@
       {% if show_vendor %}
         <p class="eyebrow">{{ card_product.vendor }}</p>
       {% endif %}
-      <h3 class="product-card__title"><a href="{{ card_product.url }}">{{ card_product.title }}</a></h3>
+      <h3 class="product-card__title"><a href="{{ card_product.url }}">{% render 'product-title', product: card_product %}</a></h3>
       {% render 'price', product_or_variant: card_product %}
     </div>
   </article>

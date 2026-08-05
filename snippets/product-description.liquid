@@ -1,0 +1,51 @@
+{% if product.metafields.custom.editorial_description != blank %}
+  <div class="rte">{{ product.metafields.custom.editorial_description | metafield_tag }}</div>
+{% else %}
+  {% case product.title %}
+    {% when 'Dark Flame Heart Chocker' %}
+      <p>An expressive choker that balances soft texture with sculptural detail. A plush black band frames an alloy heart pendant, finished with deep-red resin accents for a rich, romantic focal point.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Plush knitted fibre, alloy heart pendant, red resin embellishments.</dd></div>
+        <div><dt>Design</dt><dd>Soft tactile band with a centred heart motif and dimensional stone detail.</dd></div>
+        <div><dt>Style note</dt><dd>Wear it alone against a clean neckline and let the contrast of texture and shine lead the look.</dd></div>
+      </dl>
+    {% when 'Skull of Spades Necklace' %}
+      <p>Layered alloy chains lead to a graphic heart centrepiece framed by barbed-wire-inspired metalwork. The balance of polished silver tone and deep black gives this necklace presence without visual excess.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Alloy chains, statement pendant, and metal decorative elements.</dd></div>
+        <div><dt>Design</dt><dd>Layered chain construction with a symbolic heart and finely modelled surrounding detail.</dd></div>
+        <div><dt>Style note</dt><dd>Pair with a simple collar or open neckline for a sharper, editorial finish.</dd></div>
+      </dl>
+    {% when 'Heart of The Thorns Necklace' %}
+      <p>A vivid red heart wrapped in thorn-like silver detail gives this choker its unmistakable centre. Satin ribbon, layered chains, and suspended red drops create movement while keeping the silhouette controlled.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Satin ribbon, alloy chains and charms, resin hearts, and red resin drops.</dd></div>
+        <div><dt>Design</dt><dd>Statement heart centrepiece with layered chainwork and suspended charm detailing.</dd></div>
+        <div><dt>Style note</dt><dd>Let the red accents stand against monochrome styling or echo them with a single tonal detail.</dd></div>
+      </dl>
+    {% when "Devil's Eye Necklace" %}
+      <p>A sculpted black eye pendant with a vivid red centre anchors this dramatic choker. Red teardrop charms add movement below, while the faux-leather cord and alloy chain keep the structure defined and adjustable.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Faux-leather cord, alloy chain links, black resin pendant, and red resin charms.</dd></div>
+        <div><dt>Design</dt><dd>Horned eye motif with suspended teardrop accents and an adjustable fit.</dd></div>
+        <div><dt>Style note</dt><dd>Designed as the focal point of a pared-back look, from a crisp shirt to a minimal slip dress.</dd></div>
+      </dl>
+    {% when 'Rosette Nebula Choker' %}
+      <p>Three sculpted silver-tone roses sit across layered chains, softened by dark drop details. The floral metalwork gives this choker a romantic character, while the restrained palette keeps it polished.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Alloy chains, sculpted metal-tone roses, and dark accent charms.</dd></div>
+        <div><dt>Design</dt><dd>Dimensional rose motifs arranged across a layered, adjustable choker silhouette.</dd></div>
+        <div><dt>Style note</dt><dd>Style with soft tailoring or a simple black neckline to highlight the rose detail.</dd></div>
+      </dl>
+    {% when 'Black & Red Coffin Hair Clip' %}
+      <p>A glossy coffin motif, fine metal cross, and sheer ribbon layers turn this hair clip into a considered finishing piece. Black and deep red create contrast while the compact silhouette remains easy to style.</p>
+      <dl class="product-specs">
+        <div><dt>Materials</dt><dd>Resin coffin detail, alloy cross ornament, sheer ribbon, and pin-back hardware.</dd></div>
+        <div><dt>Design</dt><dd>Layered ribbon construction with a sculptural resin centre and metal embellishment.</dd></div>
+        <div><dt>Style note</dt><dd>Wear at the side of a low style, above a braid, or as a precise accent to loose hair.</dd></div>
+      </dl>
+    {% else %}
+      <p>{{ product.title }} is selected for its distinctive silhouette, considered detail, and ability to bring a polished focal point to everyday styling.</p>
+      <p>For exact materials, dimensions, and finish information, please contact Joligia customer care before ordering.</p>
+  {% endcase %}
+{% endif %}

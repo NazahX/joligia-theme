@@ -7,19 +7,29 @@
     </div>
 
     {% form 'contact', class: 'panel', style: 'display:grid; gap:1rem;' %}
+      {% if form.posted_successfully? %}
+        <p class="form-message form-message--success">Thank you. Your message has been sent to Joligia customer care.</p>
+      {% endif %}
+      {% if form.errors %}
+        <div class="form-message form-message--error">{{ form.errors | default_errors }}</div>
+      {% endif %}
       <div class="feature-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
         <div class="field">
-          <input type="text" name="contact[name]" placeholder="Name" value="{{ form.name }}">
+          <label for="ContactName-{{ section.id }}">Name</label>
+          <input id="ContactName-{{ section.id }}" type="text" name="contact[name]" placeholder="Your name" value="{{ form.name }}">
         </div>
         <div class="field">
-          <input type="email" name="contact[email]" placeholder="Email" value="{{ form.email }}" required>
+          <label for="ContactEmail-{{ section.id }}">Email</label>
+          <input id="ContactEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="you@example.com" value="{{ form.email }}" required>
         </div>
       </div>
       <div class="field">
-        <input type="tel" name="contact[phone]" placeholder="Phone (optional)" value="{{ form.phone }}">
+        <label for="ContactPhone-{{ section.id }}">Phone <span>(optional)</span></label>
+        <input id="ContactPhone-{{ section.id }}" type="tel" name="contact[phone]" placeholder="Phone number" value="{{ form.phone }}">
       </div>
       <div class="field">
-        <textarea name="contact[body]" placeholder="How can we help?">{{ form.body }}</textarea>
+        <label for="ContactMessage-{{ section.id }}">Message</label>
+        <textarea id="ContactMessage-{{ section.id }}" name="contact[body]" placeholder="How can we help?">{{ form.body }}</textarea>
       </div>
       <div class="button-row">
         <button class="button button--primary" type="submit">{{ section.settings.button_label }}</button>
@@ -41,13 +51,13 @@
     {
       "type": "text",
       "id": "heading",
-      "default": "We'd be glad to help with any order or product questions.",
+      "default": "Considered support, from choosing your piece to caring for it.",
       "label": "Heading"
     },
     {
       "type": "richtext",
       "id": "text",
-      "default": "<p>Keep response expectations clear and warm. Mention email timing, bespoke requests, or shipping support here.</p>",
+      "default": "<p>Send us a message with your order number where relevant. We will reply with clear guidance as soon as possible.</p>",
       "label": "Text"
     },
     {

@@ -1,4 +1,4 @@
-<section class="section section--tight">
+<section class="section section--tight" id="FAQ">
   <div class="section-shell faq-teaser__grid">
     <div>
       {% render 'section-heading',
@@ -6,8 +6,12 @@
         title: section.settings.heading,
         text: section.settings.text
       %}
-      {% if section.settings.button_label != blank %}
-        <a class="button button--secondary" href="{{ section.settings.button_link | default: routes.root_url }}">{{ section.settings.button_label }}</a>
+      {% assign faq_url = section.settings.button_link %}
+      {% if faq_url == blank and pages.faq != blank %}
+        {% assign faq_url = pages.faq.url %}
+      {% endif %}
+      {% if section.settings.button_label != blank and faq_url != blank %}
+        <a class="button button--secondary" href="{{ faq_url }}">{{ section.settings.button_label }}</a>
       {% endif %}
     </div>
 
@@ -40,13 +44,13 @@
     {
       "type": "text",
       "id": "heading",
-      "default": "Clear answers, so the mood stays uninterrupted.",
+      "default": "Everything you need to order with confidence.",
       "label": "Heading"
     },
     {
       "type": "richtext",
       "id": "text",
-      "default": "<p>Keep the practical details easy to trust and let the rest of the site stay focused on product and atmosphere.</p>",
+      "default": "<p>Simple guidance on materials, delivery, care, and returns, with no surprises between choosing your piece and receiving it.</p>",
       "label": "Text"
     },
     {
