@@ -5,6 +5,10 @@
       <h1 class="collection-hero__title">{{ collection.title }}</h1>
       {% if section.settings.use_collection_description and collection.description != blank %}
         <div class="collection-hero__text rte">{{ collection.description }}</div>
+      {% elsif collection.handle == 'beaded-collection' %}
+        <div class="collection-hero__text rte"><p>Ornate beadwork, pearl-effect details, and sculptural pendants composed with a cleaner, modern point of view.</p></div>
+      {% elsif collection.handle == 'frontpage' %}
+        <div class="collection-hero__text rte"><p>Dark romantic symbols, layered chainwork, and expressive details designed to give a simple look a sharper edge.</p></div>
       {% elsif section.settings.fallback_text != blank %}
         <div class="collection-hero__text rte">{{ section.settings.fallback_text }}</div>
       {% endif %}
@@ -15,6 +19,18 @@
           <span>{{ section.settings.meta_note }}</span>
         {% endif %}
       </div>
+
+      {% assign beaded_collection = collections['beaded-collection'] %}
+      {% assign devil_collection = collections['frontpage'] %}
+      <nav class="collection-switcher" aria-label="Browse collections">
+        <a href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>Shop all</a>
+        {% if beaded_collection != blank %}
+          <a href="{{ beaded_collection.url }}"{% if collection.handle == beaded_collection.handle %} aria-current="page"{% endif %}>Beaded</a>
+        {% endif %}
+        {% if devil_collection != blank %}
+          <a href="{{ devil_collection.url }}"{% if collection.handle == devil_collection.handle %} aria-current="page"{% endif %}>Devil</a>
+        {% endif %}
+      </nav>
     </div>
 
     {% if collection.featured_image and section.settings.show_image %}

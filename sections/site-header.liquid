@@ -1,5 +1,11 @@
 {% liquid
   assign nav_menu = section.settings.menu
+  assign beaded_collection = collections['beaded-collection']
+  assign devil_collection = collections['frontpage']
+  assign has_curated_collections = false
+  if beaded_collection != blank or devil_collection != blank
+    assign has_curated_collections = true
+  endif
 %}
 
 <header
@@ -9,7 +15,7 @@
   <div class="site-header__bar">
     <div class="page-width site-header__root" data-header-root>
       <div class="site-header__left">
-        <button class="site-header__menu-button" type="button" aria-label="{{ 'accessibility.open_menu' | t }}" data-mobile-menu-toggle>
+        <button class="site-header__menu-button" type="button" aria-label="{{ 'accessibility.open_menu' | t }}" aria-controls="MobileMenu" aria-expanded="false" data-mobile-menu-toggle>
           {% render 'icon', icon: 'menu' %}
         </button>
 
@@ -44,6 +50,31 @@
                   </a>
                 {% endif %}
               </li>
+              {% if forloop.first and has_curated_collections %}
+                <li class="site-header__nav-item site-header__nav-item--collections">
+                  <details class="nav-dropdown" data-nav-dropdown>
+                    <summary class="site-header__nav-link">
+                      <span>Collections</span>
+                      {% render 'icon', icon: 'chevron-down' %}
+                    </summary>
+                    <div class="nav-dropdown__panel">
+                      <p class="nav-dropdown__eyebrow">Shop by collection</p>
+                      <a class="nav-dropdown__featured" href="{{ routes.all_products_collection_url }}">
+                        <span>Shop all pieces</span>
+                        {% render 'icon', icon: 'arrow' %}
+                      </a>
+                      <div class="nav-dropdown__links">
+                        {% if beaded_collection != blank %}
+                          <a href="{{ beaded_collection.url }}">The Beaded Collection</a>
+                        {% endif %}
+                        {% if devil_collection != blank %}
+                          <a href="{{ devil_collection.url }}">Devil Collection</a>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </details>
+                </li>
+              {% endif %}
             {% endfor %}
           </ul>
         </nav>
@@ -78,45 +109,70 @@
     </div>
   </div>
 
-  <div class="mobile-menu" data-mobile-menu role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="mobile-menu" id="MobileMenu" data-mobile-menu role="dialog" aria-modal="true" aria-labelledby="MobileMenuTitle" aria-hidden="true" inert>
     <div class="drawer-backdrop" data-mobile-menu-toggle></div>
-    <div class="mobile-menu__panel">
-      <div class="drawer-header">
+    <div class="mobile-menu__panel" role="document">
+      <header class="mobile-menu__header">
         <div>
-          <p class="eyebrow">Menu</p>
-          <p class="drawer-title">{{ shop.name }}</p>
+          <p class="mobile-menu__kicker">Menu</p>
+          <a class="mobile-menu__brand" id="MobileMenuTitle" href="{{ routes.root_url }}">{{ shop.name }}</a>
         </div>
-        <button class="drawer-close" type="button" aria-label="{{ 'accessibility.close_menu' | t }}" data-mobile-menu-toggle>
+        <button class="mobile-menu__close" type="button" aria-label="{{ 'accessibility.close_menu' | t }}" data-mobile-menu-toggle>
           {% render 'icon', icon: 'close' %}
         </button>
+      </header>
+
+      <div class="mobile-menu__scroll">
+        <nav class="mobile-menu__nav" aria-label="Mobile">
+          {% for link in linklists[nav_menu].links %}
+            {% if link.links != blank %}
+              <details class="mobile-menu__submenu">
+                <summary>
+                  <span>{% render 'navigation-label', link: link %}</span>
+                  {% render 'icon', icon: 'chevron-down' %}
+                </summary>
+                <div class="mobile-menu__submenu-links">
+                  <a class="mobile-menu__view-all" href="{{ link.url }}">View all</a>
+                  {% for child_link in link.links %}
+                    <a href="{{ child_link.url }}"{% if child_link.current %} aria-current="page"{% endif %}>
+                      {% render 'navigation-label', link: child_link %}
+                    </a>
+                  {% endfor %}
+                </div>
+              </details>
+            {% else %}
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+                <span>{% render 'navigation-label', link: link %}</span>
+                {% render 'icon', icon: 'arrow' %}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+
+        {% if has_curated_collections %}
+          <div class="mobile-menu__collections">
+            <p class="mobile-menu__section-label">Shop by collection</p>
+            <div class="mobile-menu__collection-links">
+              {% if beaded_collection != blank %}
+                <a href="{{ beaded_collection.url }}">
+                  <span>Ornate beadwork</span>
+                  <strong>The Beaded Collection</strong>
+                  {% render 'icon', icon: 'arrow' %}
+                </a>
+              {% endif %}
+              {% if devil_collection != blank %}
+                <a href="{{ devil_collection.url }}">
+                  <span>Dark romantic symbols</span>
+                  <strong>Devil Collection</strong>
+                  {% render 'icon', icon: 'arrow' %}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
       </div>
 
-      <nav class="mobile-menu__nav" aria-label="Mobile">
-        {% for link in linklists[nav_menu].links %}
-          {% if link.links != blank %}
-            <details class="mobile-menu__submenu">
-              <summary>
-                <span>{% render 'navigation-label', link: link %}</span>
-                {% render 'icon', icon: 'chevron-down' %}
-              </summary>
-              <div class="mobile-menu__submenu-links">
-                <a class="mobile-menu__view-all" href="{{ link.url }}">View all</a>
-                {% for child_link in link.links %}
-                  <a href="{{ child_link.url }}"{% if child_link.current %} aria-current="page"{% endif %}>
-                    {% render 'navigation-label', link: child_link %}
-                  </a>
-                {% endfor %}
-              </div>
-            </details>
-          {% else %}
-            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
-              {% render 'navigation-label', link: link %}
-            </a>
-          {% endif %}
-        {% endfor %}
-      </nav>
-
-      <div class="mobile-menu__footer">
+      <footer class="mobile-menu__footer">
         <p>{{ section.settings.mobile_note }}</p>
         <div class="mobile-menu__utility">
           <button type="button" data-search-open>{% render 'icon', icon: 'search' %} Search</button>
@@ -124,7 +180,7 @@
             <a href="{{ routes.account_url }}">{% render 'icon', icon: 'account' %} Account</a>
           {% endif %}
         </div>
-      </div>
+      </footer>
     </div>
   </div>
 
